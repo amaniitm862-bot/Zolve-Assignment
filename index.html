@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zolve | Delivered to First Transaction Activation</title>
+  <style>
+    @font-face { font-family: "Figtree"; src: url("./Figtree-Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Figtree"; src: url("./Figtree-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Figtree"; src: url("./Figtree-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Figtree"; src: url("./Figtree-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Figtree"; src: url("./Figtree-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Figtree"; src: url("./Figtree-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+
+    :root {
+      --orange: #ff6633;
+      --orange-dark: #e7582d;
+      --orange-light: #fff0ea;
+      --black: #080808;
+      --ink: #171717;
+      --grey-700: #4f4f4f;
+      --grey-500: #787878;
+      --grey-300: #d9d9d9;
+      --grey-200: #ededed;
+      --grey-100: #f6f5f3;
+      --white: #fff;
+      --good: #008653;
+      --watch: #ef8b2c;
+      --risk: #c44537;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: "Figtree", Arial, sans-serif;
+      background: #efece8;
+      color: var(--ink);
+    }
+    body {
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    button { font: inherit; }
+    a { color: inherit; text-underline-offset: 2px; }
+
+    .deck {
+      height: 720px;
+      width: 1280px;
+      flex: none;
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+      transform-origin: center center;
+      box-shadow: 0 20px 58px rgba(0,0,0,.12);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: clamp(25px, 3.8vh, 38px) clamp(38px, 5.2vw, 72px) clamp(28px, 4vh, 42px);
+      background: var(--white);
+    }
+    .slide.active {
+      display: flex;
+      animation: slide-in .22s ease-out;
+    }
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dark {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: none;
+      height: 38px;
+      margin-bottom: clamp(14px, 2vh, 20px);
+    }
+    .logo {
+      width: clamp(108px, 10.5vw, 137px);
+      height: auto;
+      display: block;
+    }
+    .dark .topbar {
+      background: var(--white);
+      color: var(--ink);
+      margin: calc(-1 * clamp(25px, 3.8vh, 38px)) calc(-1 * clamp(38px, 5.2vw, 72px)) clamp(20px, 3vh, 29px);
+      padding: clamp(15px, 2vh, 18px) clamp(38px, 5.2vw, 72px);
+      height: clamp(64px, 9.2vh, 72px);
+    }
+    .dark .logo { width: clamp(108px, 10.5vw, 137px); }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      color: var(--grey-500);
+      font-size: clamp(10px, .9vw, 12px);
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .dark .meta { color: var(--grey-500); }
+    .page-no {
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .barline { height: 1px; width: 54px; background: var(--grey-300); }
+    .dark .barline { background: var(--grey-300); }
+
+    .kicker {
+      color: var(--orange-dark);
+      font-size: clamp(10px, .86vw, 12px);
+      line-height: 1;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      margin-bottom: 11px;
+    }
+    .dark .kicker { color: #ff825a; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 {
+      font-size: clamp(30px, 3.1vw, 43px);
+      letter-spacing: -.055em;
+      line-height: 1.06;
+      font-weight: 650;
+    }
+    h3 {
+      font-size: clamp(16px, 1.34vw, 20px);
+      letter-spacing: -.025em;
+      line-height: 1.2;
+      font-weight: 650;
+    }
+    .subhead {
+      font-size: clamp(14px, 1.16vw, 17px);
+      color: var(--grey-700);
+      line-height: 1.42;
+    }
+    .dark .subhead { color: #c7c7c7; }
+    .fine {
+      font-size: clamp(9.5px, .76vw, 11px);
+      line-height: 1.36;
+      color: var(--grey-500);
+    }
+    .dark .fine { color: #969696; }
+
+    .slide-footer {
+      position: absolute;
+      bottom: clamp(16px, 2.6vh, 25px);
+      left: clamp(38px, 5.2vw, 72px);
+      right: clamp(38px, 5.2vw, 72px);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 30px;
+      font-size: clamp(9px, .7vw, 10px);
+      color: #7e7e7e;
+      line-height: 1.32;
+    }
+    .dark .slide-footer { color: #929292; }
+
+    /* Slide 1 */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.07fr .93fr;
+      gap: clamp(32px, 4vw, 54px);
+      flex: 1;
+      min-height: 0;
+      padding-bottom: 30px;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 1.65vh, 17px);
+      min-height: 0;
+    }
+    .hero-copy h1 {
+      max-width: none;
+      margin-bottom: 0;
+      white-space: nowrap;
+    }
+    .hero-copy .subhead {
+      max-width: 600px;
+      margin-bottom: 0;
+    }
+    .metric-box {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 14px;
+      padding: clamp(14px, 2vh, 19px) clamp(16px, 1.8vw, 24px);
+      margin-bottom: 0;
+    }
+    .metric-label {
+      color: #a9a9a9;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .17em;
+      margin-bottom: 7px;
+    }
+    .metric-equation {
+      font-size: clamp(16px, 1.35vw, 20px);
+      font-weight: 500;
+      letter-spacing: -.018em;
+      line-height: 1.3;
+    }
+    .metric-equation strong { color: #ff875e; }
+    .assumption-head {
+      color: var(--grey-500);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .assumption-group {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 1.65vh, 17px);
+    }
+    .assumptions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 7px;
+    }
+    .assumption {
+      padding: 8px 11px;
+      border-radius: 999px;
+      border: 1px solid #e3dfdb;
+      color: #393939;
+      font-size: clamp(11px, .86vw, 12px);
+      font-weight: 500;
+      background: #fff;
+    }
+    .framing-row {
+      margin-top: clamp(7px, 1vh, 10px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .framing {
+      border: 1px solid var(--grey-200);
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: var(--grey-100);
+    }
+    .framing b {
+      display: block;
+      color: var(--orange-dark);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      margin-bottom: 5px;
+    }
+    .framing span {
+      font-size: 11px;
+      line-height: 1.26;
+      color: var(--grey-700);
+    }
+    .hero-visual {
+      min-height: 0;
+      border-radius: 25px;
+      overflow: hidden;
+      position: relative;
+      background: #121212;
+      isolation: isolate;
+    }
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+    .hero-visual:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.2) 18%, rgba(0,0,0,.74) 100%);
+      z-index: 1;
+    }
+    .card-render {
+      position: absolute;
+      z-index: 2;
+      width: min(58%, 270px);
+      right: -6px;
+      bottom: 66px;
+      filter: drop-shadow(0 13px 19px rgba(0,0,0,.33));
+    }
+    .visual-caption {
+      position: absolute;
+      z-index: 3;
+      bottom: 24px;
+      left: 25px;
+      right: 25px;
+      color: white;
+      font-size: clamp(12px, 1vw, 14px);
+      line-height: 1.36;
+      max-width: 270px;
+    }
+    .visual-caption b {
+      display: block;
+      font-size: clamp(18px, 1.65vw, 23px);
+      line-height: 1.13;
+      letter-spacing: -.025em;
+      margin-bottom: 5px;
+    }
+
+    /* Slide 2 */
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 38px;
+      margin-bottom: clamp(12px, 1.7vh, 16px);
+    }
+    .title-row .subhead {
+      width: min(355px, 29vw);
+      margin-bottom: 4px;
+    }
+    .tree {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(10px, 1.35vw, 18px);
+      height: clamp(220px, 35.5vh, 294px);
+    }
+    .branch {
+      border: 1px solid var(--grey-200);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .branch-head {
+      padding: 13px 15px 11px;
+      min-height: 82px;
+      border-bottom: 1px solid var(--grey-200);
+    }
+    .branch-head span {
+      display: block;
+      color: var(--orange-dark);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      margin-bottom: 7px;
+    }
+    .branch-head h3 {
+      font-size: clamp(17px, 1.4vw, 20px);
+      color: var(--ink);
+      line-height: 1.12;
+    }
+    .branch-head p {
+      color: #666;
+      font-size: 11px;
+      line-height: 1.25;
+      margin-top: 7px;
+    }
+    .cohorts {
+      padding: 9px;
+      display: grid;
+      gap: 7px;
+      flex: 1;
+    }
+    .cohort {
+      background: var(--grey-100);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .cohort:hover, .cohort:focus-visible, .cohort[aria-selected="true"] {
+      outline: none;
+      border-color: #ffbea8;
+      background: var(--orange-light);
+    }
+    .cohort-id {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--orange-dark);
+      margin-top: 2px;
+      flex: none;
+    }
+    .cohort strong {
+      display: block;
+      font-size: clamp(11px, .9vw, 12.5px);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .cohort small {
+      color: #696969;
+      font-size: 10.5px;
+      line-height: 1.2;
+    }
+    .cohort-detail {
+      margin-top: clamp(12px, 1.8vh, 17px);
+      background: var(--black);
+      color: var(--white);
+      border-radius: 15px;
+      padding: clamp(13px, 1.8vh, 17px) clamp(16px, 1.7vw, 22px);
+      display: grid;
+      grid-template-columns: .9fr 1.1fr 1.08fr .88fr;
+      gap: clamp(12px, 1.4vw, 18px);
+    }
+    .detail-item:not(:first-child) {
+      padding-left: clamp(12px, 1.4vw, 18px);
+      border-left: 1px solid #333;
+    }
+    .detail-title {
+      color: #9d9d9d;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: 9px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .detail-value {
+      font-size: clamp(11px, .92vw, 13px);
+      line-height: 1.32;
+    }
+    #cohort-name {
+      color: #ff865f;
+      font-weight: 650;
+      font-size: clamp(13px, 1.03vw, 15px);
+    }
+
+    /* Experiment slides */
+    .experiment-shell {
+      display: grid;
+      grid-template-columns: clamp(248px, 25vw, 340px) 1fr;
+      gap: clamp(17px, 2.3vw, 30px);
+      flex: none;
+      align-items: start;
+      min-height: 0;
+      margin-top: clamp(15px, 2.2vh, 23px);
+      padding-bottom: 28px;
+    }
+    .exp-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .exp-tab {
+      border: 1px solid var(--grey-200);
+      background: white;
+      border-radius: 13px;
+      text-align: left;
+      cursor: pointer;
+      padding: clamp(11px, 1.45vh, 14px) 13px;
+      min-height: 84px;
+    }
+    .dark .exp-tab {
+      background: #111;
+      border-color: #282828;
+      color: white;
+    }
+    .exp-tab:hover, .exp-tab:focus-visible, .exp-tab[aria-selected="true"] {
+      outline: none;
+      border-color: var(--orange);
+      background: var(--orange-light);
+      color: var(--ink);
+    }
+    .dark .exp-tab[aria-selected="true"] {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: white;
+    }
+    .exp-code {
+      display: block;
+      color: var(--orange-dark);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: 9.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .dark .exp-code { color: #ff875e; }
+    .dark .exp-tab[aria-selected="true"] .exp-code { color: #fff1eb; }
+    .exp-tab strong {
+      display: block;
+      font-size: clamp(14px, 1.1vw, 16px);
+      letter-spacing: -.02em;
+      margin-bottom: 4px;
+    }
+    .exp-tab small {
+      display: block;
+      font-size: clamp(10.5px, .8vw, 11.5px);
+      line-height: 1.25;
+      color: var(--grey-500);
+    }
+    .dark .exp-tab small { color: #a5a5a5; }
+    .dark .exp-tab[aria-selected="true"] small { color: #ffe3d9; }
+
+    .exp-panel {
+      border-radius: 17px;
+      border: 1px solid var(--grey-200);
+      padding: clamp(15px, 2vh, 21px) clamp(17px, 2vw, 24px);
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+    .dark .exp-panel {
+      border-color: #252525;
+      background: #0e0e0e;
+    }
+    .panel-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+      border-bottom: 1px solid var(--grey-200);
+      padding-bottom: clamp(10px, 1.4vh, 14px);
+      margin-bottom: clamp(10px, 1.5vh, 15px);
+    }
+    .dark .panel-head { border-color: #292929; }
+    .panel-head h3 {
+      font-size: clamp(21px, 1.7vw, 25px);
+      margin-bottom: 5px;
+    }
+    .panel-head p {
+      font-size: clamp(11px, .92vw, 13px);
+      color: var(--grey-500);
+      line-height: 1.35;
+    }
+    .dark .panel-head p { color: #a8a8a8; }
+    .cohort-pill {
+      background: var(--orange-light);
+      color: var(--orange-dark);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: clamp(10px, .78vw, 11px);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .dark .cohort-pill { background: rgba(255,102,51,.16); color: #ff926f; }
+    .test-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(8px, 1.05vw, 12px);
+      min-height: 0;
+    }
+    .test-block {
+      border-radius: 10px;
+      background: var(--grey-100);
+      padding: clamp(9px, 1.2vh, 12px) clamp(10px, 1vw, 13px);
+      min-height: 59px;
+    }
+    .dark .test-block { background: #171717; }
+    .test-block.full { grid-column: 1 / -1; }
+    .test-label {
+      display: block;
+      color: var(--orange-dark);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: 9px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .dark .test-label { color: #ff865e; }
+    .test-value {
+      font-size: clamp(11px, .89vw, 12.5px);
+      line-height: 1.36;
+    }
+    .evidence {
+      margin-top: clamp(10px, 1.4vh, 13px);
+      border-top: 1px solid var(--grey-200);
+      padding-top: clamp(9px, 1.3vh, 12px);
+      display: flex;
+      gap: 12px;
+      align-items: start;
+    }
+    .dark .evidence { border-color: #292929; }
+    .evidence-badge {
+      border-radius: 999px;
+      color: var(--orange-dark);
+      background: var(--orange-light);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      padding: 6px 9px;
+      white-space: nowrap;
+    }
+    .evidence-text {
+      font-size: clamp(10.5px, .82vw, 11.5px);
+      line-height: 1.38;
+      color: var(--grey-700);
+    }
+    .dark .evidence-text { color: #c3c3c3; }
+    .score-band {
+      margin-top: 14px;
+      border: 1px solid var(--grey-200);
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: 152px repeat(5, 1fr);
+      gap: 0;
+      overflow: hidden;
+      flex: none;
+    }
+    .score-title, .score-cell {
+      padding: 10px 12px;
+      min-height: 55px;
+    }
+    .score-title {
+      background: var(--black);
+      color: white;
+      display: flex;
+      align-items: center;
+      font-size: 11px;
+      line-height: 1.26;
+      font-weight: 600;
+    }
+    .score-cell {
+      border-left: 1px solid var(--grey-200);
+      background: white;
+      font-size: 10px;
+      line-height: 1.28;
+      color: var(--grey-700);
+    }
+    .score-cell b {
+      color: var(--orange-dark);
+      display: block;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      margin-bottom: 4px;
+    }
+    .channel-flow {
+      display: flex;
+      align-items: stretch;
+      gap: 7px;
+      grid-column: 1 / -1;
+    }
+    .channel-node {
+      flex: 1;
+      border-radius: 10px;
+      background: var(--grey-100);
+      padding: 9px 9px;
+    }
+    .channel-node b {
+      display: block;
+      color: var(--orange-dark);
+      font-size: 10px;
+      margin-bottom: 4px;
+    }
+    .channel-node span {
+      font-size: clamp(10px, .79vw, 11px);
+      line-height: 1.27;
+      display: block;
+    }
+    .arrow {
+      display: flex;
+      align-items: center;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    /* Slide 5 */
+    .closing-layout {
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      gap: clamp(20px, 2.8vw, 36px);
+      flex: 1;
+      min-height: 0;
+      margin-top: clamp(13px, 1.9vh, 19px);
+      padding-bottom: 27px;
+      align-items: stretch;
+    }
+    .priority-list {
+      border: 1px solid var(--grey-200);
+      border-radius: 16px;
+      padding: 14px 16px;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+    }
+    .priority-list h3 {
+      margin-bottom: 9px;
+      font-size: 17px;
+    }
+    .priority-row {
+      appearance: none;
+      width: 100%;
+      border: 1px solid transparent;
+      border-top-color: var(--grey-200);
+      background: transparent;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 46px 1.05fr .92fr .86fr;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 7px;
+      cursor: pointer;
+      color: var(--ink);
+      flex: 1;
+    }
+    .priority-row:hover, .priority-row:focus-visible, .priority-row[aria-selected="true"] {
+      outline: none;
+      background: var(--orange-light);
+      border-color: #ffc8b7;
+      border-radius: 9px;
+    }
+    .priority-code {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--orange-dark);
+    }
+    .priority-name {
+      font-size: 12px;
+      font-weight: 650;
+      line-height: 1.22;
+    }
+    .priority-reason, .priority-read {
+      font-size: 10.5px;
+      color: var(--grey-700);
+      line-height: 1.25;
+    }
+    .priority-header {
+      display: grid;
+      grid-template-columns: 46px 1.05fr .92fr .86fr;
+      gap: 9px;
+      padding: 0 7px 8px;
+      color: var(--grey-500);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: 9px;
+      font-weight: 700;
+    }
+    .closing-side {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      height: 100%;
+    }
+    .recommend {
+      background: var(--black);
+      color: white;
+      border-radius: 15px;
+      padding: 16px 18px;
+    }
+    .recommend .kicker { margin-bottom: 8px; }
+    .recommend h3 {
+      font-size: clamp(19px, 1.5vw, 22px);
+      margin-bottom: 8px;
+    }
+    .recommend p {
+      font-size: clamp(11px, .9vw, 12.5px);
+      line-height: 1.4;
+      color: #c1c1c1;
+    }
+    .selection {
+      border: 1px solid var(--grey-200);
+      border-radius: 14px;
+      padding: 13px 15px;
+      min-height: 92px;
+    }
+    .selection h3 {
+      font-size: clamp(15px, 1.15vw, 17px);
+      color: var(--orange-dark);
+      margin-bottom: 5px;
+    }
+    .selection p {
+      font-size: clamp(10.5px, .83vw, 11.5px);
+      line-height: 1.34;
+      color: var(--grey-700);
+    }
+    .data-gates {
+      border: 1px solid var(--grey-200);
+      border-radius: 14px;
+      padding: 12px 15px;
+    }
+    .tracker {
+      border: 1px solid var(--grey-200);
+      border-radius: 14px;
+      padding: 12px 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .tracker h3 {
+      font-size: clamp(14px, 1.1vw, 16px);
+      margin-bottom: 9px;
+    }
+    .tracker-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .tracker-step {
+      background: var(--grey-100);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 10px;
+      line-height: 1.28;
+    }
+    .tracker-step b {
+      display: block;
+      color: var(--orange-dark);
+      margin-bottom: 4px;
+    }
+    .scale-rule {
+      background: var(--black);
+      color: white;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 10.5px;
+      line-height: 1.3;
+      margin-top: auto;
+    }
+    .data-gates h3 {
+      font-size: clamp(14px, 1.1vw, 16px);
+      margin-bottom: 8px;
+    }
+    .gates {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .gate {
+      background: var(--grey-100);
+      padding: 7px 8px;
+      border-radius: 7px;
+      font-size: clamp(9.5px, .73vw, 10.5px);
+      line-height: 1.25;
+    }
+
+    /* Navigation */
+    .nav {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+      background: rgba(255,255,255,.94);
+      border: 1px solid #e8e8e8;
+      border-radius: 999px;
+      padding: 5px 8px;
+      box-shadow: 0 9px 22px rgba(0,0,0,.07);
+    }
+    .nav button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .arrow-button {
+      height: 28px;
+      width: 28px;
+      border-radius: 50%;
+      color: var(--ink);
+      font-size: 18px;
+    }
+    .arrow-button:disabled { opacity: .3; }
+    .dot-nav {
+      width: 22px;
+      height: 3px;
+      border-radius: 5px;
+      background: #d8d8d8 !important;
+      padding: 0;
+    }
+    .dot-nav.active { background: var(--orange) !important; }
+
+    @media (max-width: 800px), (max-height: 620px) {
+      .slide { padding: 38px 66px 42px; }
+      .topbar { height: 38px; margin-bottom: 28px; }
+      .logo { width: 136px; }
+      .dark .topbar {
+        margin: -38px -66px 27px;
+        padding: 17px 66px;
+        height: 70px;
+      }
+      .dark .logo { width: 136px; }
+      .meta { font-size: 12px; }
+      .kicker { font-size: 12px; }
+      h1, h2 { font-size: 40px; }
+      h3 { font-size: 19px; }
+      .subhead { font-size: 16px; }
+      .fine { font-size: 10px; }
+      .hero-layout { gap: 48px; padding-bottom: 30px; }
+      .metric-equation { font-size: 19px; }
+      .assumption { font-size: 12px; }
+      .tree { height: 285px; }
+      .cohort strong { font-size: 12px; }
+      .detail-value { font-size: 13px; }
+      #cohort-name { font-size: 14px; }
+      .experiment-shell { grid-template-columns: 316px 1fr; gap: 26px; }
+      .exp-tab strong { font-size: 16px; }
+      .exp-tab small, .panel-head p, .test-value { font-size: 12px; }
+      .panel-head h3 { font-size: 24px; }
+      .evidence-text { font-size: 11px; }
+      .score-card .value { font-size: 12px; }
+    }
+    @media print {
+      @page { size: 16in 9in; margin: 0; }
+      html, body { height: auto; overflow: visible; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .deck { height: auto; overflow: visible; }
+      .slide {
+        display: flex !important;
+        position: relative;
+        height: 9in;
+        width: 16in;
+        break-after: page;
+      }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck" aria-label="Zolve delivered to first transaction activation case">
+    <section class="slide active" data-slide="0" aria-label="Problem statement and assumptions">
+      <header class="topbar">
+        <img class="logo" src="./zolve-logo.svg" alt="Zolve">
+        <div class="meta"><span>Activation Strategy Case</span><span class="barline"></span><span class="page-no">01 / 05</span></div>
+      </header>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <div class="kicker">Problem statement and assumptions</div>
+          <h1>Improving first transaction activation</h1>
+          <p class="subhead">A meaningful share of India-to-U.S. customers receive a Zolve virtual card but do not make a successful first transaction within 30 days. This case focuses on converting delivered cards into active use.</p>
+          <div class="metric-box">
+            <div class="metric-label">Primary metric</div>
+            <div class="metric-equation"><strong>First successful transaction within 30 days</strong> / virtual cards delivered</div>
+          </div>
+          <div class="assumption-group">
+            <div class="assumption-head">Working assumptions to validate with internal data</div>
+            <div class="assumptions">
+              <span class="assumption">India-to-U.S. movers</span>
+              <span class="assumption">Virtual card delivered</span>
+              <span class="assumption">Students + professionals</span>
+              <span class="assumption">Qualified + partner-sourced leads</span>
+              <span class="assumption">No baseline supplied</span>
+            </div>
+          </div>
+          <div class="framing-row" aria-label="Activation problem framing">
+            <div class="framing"><b>Need</b><span>Does the customer need the card today?</span></div>
+            <div class="framing"><b>Confidence</b><span>Do they feel safe using it?</span></div>
+            <div class="framing"><b>First use</b><span>Is one purchase clear?</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-image" src="./zolve-credit-hero.webp" alt="">
+          <img class="card-render" src="./zolve-credit-card.png" alt="Zolve credit card product visual">
+          <div class="visual-caption">
+            <b>Start with behavior, not reminders.</b>
+            Diagnose where the customer stopped, then test the right next action.
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>Public context: Zolve U.S. Credit Card page states no SSN needed to apply, credit building with responsible use, up to $15,000 limit and up to 5x cashback.</span>
+        <span>Source: <a href="https://zolve.com/us/credit-card">Zolve U.S. Credit Card</a></span>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="1" aria-label="Cohort segmentation">
+      <header class="topbar">
+        <img class="logo" src="./zolve-logo.svg" alt="Zolve">
+        <div class="meta"><span>Segmentation / cohorts</span><span class="barline"></span><span class="page-no">02 / 05</span></div>
+      </header>
+      <div class="title-row">
+        <div>
+          <div class="kicker">Non-activation diagnosis</div>
+          <h2>Three barriers require six distinct treatments</h2>
+        </div>
+        <p class="subhead">Select a cohort to see the signal, recommended treatment and success measure.</p>
+      </div>
+      <div class="tree" role="tablist" aria-label="Activation cohorts by diagnostic bucket">
+        <div class="branch">
+          <div class="branch-head"><span>01</span><h3>User readiness and motivation</h3><p>Does the user need it now?</p></div>
+          <div class="cohorts">
+            <button class="cohort" role="tab" aria-selected="true" data-cohort="c1"><span class="cohort-id">C1</span><span><strong>Qualified, post-arrival</strong><small>High intent; needs a first-use prompt.</small></span></button>
+            <button class="cohort" role="tab" aria-selected="false" data-cohort="c2"><span class="cohort-id">C2</span><span><strong>Qualified, pre-arrival</strong><small>No immediate U.S. spend need.</small></span></button>
+            <button class="cohort" role="tab" aria-selected="false" data-cohort="c3"><span class="cohort-id">C3</span><span><strong>Partner / low understanding</strong><small>Value and timing unclear.</small></span></button>
+          </div>
+        </div>
+        <div class="branch">
+          <div class="branch-head"><span>02</span><h3>Product confidence and usability</h3><p>Can the user use it safely?</p></div>
+          <div class="cohorts">
+            <button class="cohort" role="tab" aria-selected="false" data-cohort="c4"><span class="cohort-id">C4</span><span><strong>Card viewed, no transaction</strong><small>Confidence or use-case gap.</small></span></button>
+          </div>
+        </div>
+        <div class="branch">
+          <div class="branch-head"><span>03</span><h3>First-use trigger and success</h3><p>Was the first purchase clear and successful?</p></div>
+          <div class="cohorts">
+            <button class="cohort" role="tab" aria-selected="false" data-cohort="c5"><span class="cohort-id">C5</span><span><strong>Attempted, but declined</strong><small>High intent; transaction failed.</small></span></button>
+            <button class="cohort" role="tab" aria-selected="false" data-cohort="c6"><span class="cohort-id">C6</span><span><strong>Wallet added, no transaction</strong><small>Setup complete; no reason to act.</small></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="cohort-detail" aria-live="polite">
+        <div class="detail-item"><div class="detail-title">Selected cohort</div><div class="detail-value" id="cohort-name">C1 | Qualified, post-arrival</div></div>
+        <div class="detail-item"><div class="detail-title">Observed signal</div><div class="detail-value" id="cohort-signal">Delivered card; arrival confirmed; no successful transaction.</div></div>
+        <div class="detail-item"><div class="detail-title">Best-fit treatment</div><div class="detail-value" id="cohort-treatment">Wallet-first journey plus relevant first-spend reward.</div></div>
+        <div class="detail-item"><div class="detail-title">Read-out</div><div class="detail-value" id="cohort-metric">D0 / D7 first transaction; repeat use.</div></div>
+      </div>
+      <footer class="slide-footer">
+        <span>Cohort framework taken from the supplied Delivery to Activation document.</span>
+        <span>Data cuts required: source, persona, arrival stage, wallet status, attempt outcome and first transaction category.</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="2" aria-label="Product and reward experiments">
+      <header class="topbar">
+        <img class="logo" src="./zolve-logo.svg" alt="Zolve">
+        <div class="meta"><span>Experiments / product-led</span><span class="barline"></span><span class="page-no">03 / 05</span></div>
+      </header>
+      <div class="kicker">Product-led experiments by cohort</div>
+      <h2>Convert readiness into a first transaction</h2>
+      <div class="experiment-shell">
+        <div class="exp-menu" role="tablist" aria-label="Product experiment options">
+          <button class="exp-tab" role="tab" aria-selected="true" data-product="moment"><span class="exp-code">E1 | C1 + C4 + C6 | P0</span><strong>In-app next action</strong><small>Intervene when product behavior signals friction.</small></button>
+          <button class="exp-tab" role="tab" aria-selected="false" data-product="reward"><span class="exp-code">E2 | C1 + C4 + C6 | P0</span><strong>Reward architecture</strong><small>Test an occasion-linked bonus against control.</small></button>
+          <button class="exp-tab" role="tab" aria-selected="false" data-product="confidence"><span class="exp-code">E3 | C3 + C4 | P1</span><strong>Credit confidence</strong><small>Remove fear of first-time U.S. card use.</small></button>
+        </div>
+        <div class="exp-panel" id="product-panel" aria-live="polite">
+          <div class="panel-head">
+            <div><h3 id="product-title">In-app nudges: act at the point of friction</h3><p id="product-hypothesis">A nudge tied to what the customer is doing now will outperform a generic reminder delivered later.</p></div>
+            <div class="cohort-pill" id="product-cohort">C1 + C4 + C6 | Active in product</div>
+          </div>
+          <div class="test-grid" id="product-grid"></div>
+        </div>
+      </div>
+      <div class="score-band" aria-label="Product experiment measurement scorecard">
+        <div class="score-title">Common read-out for product-led tests</div>
+        <div class="score-cell"><b>Primary</b>D30 first successful transaction</div>
+        <div class="score-cell"><b>Speed</b>D0 and D7 first use</div>
+        <div class="score-cell"><b>Quality</b>Second transaction</div>
+        <div class="score-cell"><b>Economics</b>Cost per incremental use</div>
+        <div class="score-cell"><b>Guardrail</b>Declines and gaming</div>
+      </div>
+      <footer class="slide-footer">
+        <span>Named merchants are test contexts or merchants already displayed on Zolve's public page; they are not stated as new partnerships.</span>
+        <span>Experiment mechanics include verified public examples within the selected treatment panels.</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="3" aria-label="Recovery and assisted experiments">
+      <header class="topbar">
+        <img class="logo" src="./zolve-logo.svg" alt="Zolve">
+        <div class="meta"><span>Experiments / assisted</span><span class="barline"></span><span class="page-no">04 / 05</span></div>
+      </header>
+      <div class="kicker">Assisted experiments by cohort</div>
+      <h2>Recover intent and resolve hesitation</h2>
+      <div class="experiment-shell">
+        <div class="exp-menu" role="tablist" aria-label="Assisted experiment options">
+          <button class="exp-tab" role="tab" aria-selected="true" data-assisted="decline"><span class="exp-code">E4 | C5 | P0</span><strong>Decline recovery</strong><small>Rescue customers who already attempted use.</small></button>
+          <button class="exp-tab" role="tab" aria-selected="false" data-assisted="concierge"><span class="exp-code">E5 | C3-C6 | P1</span><strong>AI + human concierge</strong><small>Personal outreach triggered by behavior.</small></button>
+          <button class="exp-tab" role="tab" aria-selected="false" data-assisted="source"><span class="exp-code">E6 | C3 | P1</span><strong>Source-quality journey</strong><small>Change treatment for partner-led users.</small></button>
+        </div>
+        <div class="exp-panel" id="assisted-panel" aria-live="polite">
+          <div class="panel-head">
+            <div><h3 id="assisted-title">Decline recovery: resolve, then retry</h3><p id="assisted-hypothesis">A failed first attempt represents visible intent and should be recovered within hours.</p></div>
+            <div class="cohort-pill" id="assisted-cohort">C5 | Attempted but declined</div>
+          </div>
+          <div class="test-grid" id="assisted-grid"></div>
+          <div class="evidence">
+            <span class="evidence-badge">Why run this</span>
+            <div class="evidence-text" id="assisted-evidence"></div>
+          </div>
+        </div>
+      </div>
+      <div class="score-band" aria-label="Assisted experiment measurement scorecard">
+        <div class="score-title">Common read-out for assisted tests</div>
+        <div class="score-cell"><b>Primary</b>D30 first successful transaction</div>
+        <div class="score-cell"><b>Recovery</b>Retry within 24 hours</div>
+        <div class="score-cell"><b>Reach</b>Connected / replied</div>
+        <div class="score-cell"><b>Economics</b>Cost per assisted use</div>
+        <div class="score-cell"><b>Guardrail</b>Opt-out and complaints</div>
+      </div>
+      <footer class="slide-footer">
+        <span>AI outputs must be approved, bounded and escalated to humans for account-specific credit, repayment or decline handling.</span>
+        <span>Confirm channel consent, reason-code availability and servicing capability before launch.</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="4" aria-label="Prioritisation and closing">
+      <header class="topbar">
+        <img class="logo" src="./zolve-logo.svg" alt="Zolve">
+        <div class="meta"><span>Prioritisation and tracking</span><span class="barline"></span><span class="page-no">05 / 05</span></div>
+      </header>
+      <div class="kicker">Prioritisation and tracking mechanism</div>
+      <h2>Start with proven intent. Track quality</h2>
+      <div class="closing-layout">
+        <div class="priority-list" role="tablist" aria-label="Experiment priority order">
+          <h3>Recommended order of tests</h3>
+          <div class="priority-header"><span>Tier</span><span>Experiment</span><span>Reason</span><span>Primary read</span></div>
+          <button class="priority-row" data-rank="e4" aria-selected="true"><span class="priority-code">P0</span><span class="priority-name">E4 | Decline recovery</span><span class="priority-reason">Intent proven</span><span class="priority-read">Retry &lt;24h</span></button>
+          <button class="priority-row" data-rank="e1" aria-selected="false"><span class="priority-code">P0</span><span class="priority-name">E1 | In-app next action</span><span class="priority-reason">Live friction</span><span class="priority-read">Action / D7 use</span></button>
+          <button class="priority-row" data-rank="e2" aria-selected="false"><span class="priority-code">P0</span><span class="priority-name">E2 | Reward architecture</span><span class="priority-reason">Tests urgency</span><span class="priority-read">Lift / cost</span></button>
+          <button class="priority-row" data-rank="e3" aria-selected="false"><span class="priority-code">P1</span><span class="priority-name">E3 | Credit confidence</span><span class="priority-reason">New-to-credit fear</span><span class="priority-read">View to attempt</span></button>
+          <button class="priority-row" data-rank="e5" aria-selected="false"><span class="priority-code">P1</span><span class="priority-name">E5 | AI + human concierge</span><span class="priority-reason">Assisted resolution</span><span class="priority-read">Assisted cost</span></button>
+          <button class="priority-row" data-rank="e6" aria-selected="false"><span class="priority-code">P1</span><span class="priority-name">E6 | Source-quality journey</span><span class="priority-reason">Partner quality</span><span class="priority-read">Lift by source</span></button>
+        </div>
+        <div class="closing-side">
+          <div class="recommend">
+            <div class="kicker">Recommendation</div>
+            <h3>Launch E4 and E1 first; gate E2 on offer economics</h3>
+            <p>First recover customers who already tried to spend. In parallel, test in-app nudges when a customer stalls in wallet setup or returns ready to spend. Run a first-use reward only after eligible merchant rules and incremental cost guardrails are approved.</p>
+          </div>
+          <div class="selection" aria-live="polite">
+            <div class="kicker" style="margin-bottom:6px;">Selected rationale</div>
+            <h3 id="rank-title">E4 | Decline recovery</h3>
+            <p id="rank-copy">Highest-confidence intent signal: the customer already attempted to spend. Measure retry within 24 hours, successful first transaction and repeated-decline / fraud guardrails.</p>
+          </div>
+          <div class="tracker">
+            <h3>Tracking mechanism for every test</h3>
+            <div class="tracker-steps">
+              <div class="tracker-step"><b>Activation</b>D0 / D7 / D30 first successful transaction</div>
+              <div class="tracker-step"><b>Quality</b>Second transaction and 30-day spend</div>
+              <div class="tracker-step"><b>Economics + risk</b>Incremental cost, decline, fraud, opt-out</div>
+            </div>
+            <div class="scale-rule"><b>Scale rule:</b> lift first transaction versus holdout, while repeat use, cost and risk stay acceptable.</div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>Priority is directional until baseline volume, cost, consent and risk/compliance constraints are confirmed.</span>
+        <span>Target setting follows the baseline funnel, sample-size check and experiment guardrails.</span>
+      </footer>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Presentation controls">
+    <button class="arrow-button" id="previous" type="button" aria-label="Previous slide">&#8249;</button>
+    <button class="dot-nav active" type="button" data-go="0" aria-label="Problem statement"></button>
+    <button class="dot-nav" type="button" data-go="1" aria-label="Segmentation"></button>
+    <button class="dot-nav" type="button" data-go="2" aria-label="Product experiments"></button>
+    <button class="dot-nav" type="button" data-go="3" aria-label="Assisted experiments"></button>
+    <button class="dot-nav" type="button" data-go="4" aria-label="Prioritisation"></button>
+    <button class="arrow-button" id="next" type="button" aria-label="Next slide">&#8250;</button>
+  </nav>
+
+  <script>
+    (() => {
+      const deck = document.getElementById("deck");
+      function fitCanvas() {
+        const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+        deck.style.transform = "scale(" + scale + ")";
+      }
+      window.addEventListener("resize", fitCanvas);
+      fitCanvas();
+
+      const slides = [...document.querySelectorAll(".slide")];
+      const navDots = [...document.querySelectorAll(".dot-nav")];
+      const previous = document.getElementById("previous");
+      const next = document.getElementById("next");
+      let currentSlide = 0;
+
+      function showSlide(index) {
+        currentSlide = Math.max(0, Math.min(index, slides.length - 1));
+        slides.forEach((slide, item) => slide.classList.toggle("active", item === currentSlide));
+        navDots.forEach((dot, item) => dot.classList.toggle("active", item === currentSlide));
+        previous.disabled = currentSlide === 0;
+        next.disabled = currentSlide === slides.length - 1;
+      }
+      previous.addEventListener("click", () => showSlide(currentSlide - 1));
+      next.addEventListener("click", () => showSlide(currentSlide + 1));
+      navDots.forEach((dot) => dot.addEventListener("click", () => showSlide(Number(dot.dataset.go))));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === "PageDown") showSlide(currentSlide + 1);
+        if (event.key === "ArrowLeft" || event.key === "PageUp") showSlide(currentSlide - 1);
+        if (event.key === "Home") showSlide(0);
+        if (event.key === "End") showSlide(slides.length - 1);
+      });
+
+      const cohorts = {
+        c1: ["C1 | Qualified, post-arrival", "Delivered card; arrival confirmed; no successful transaction.", "Wallet-first journey plus relevant first-spend reward.", "D0 / D7 first transaction; repeat use."],
+        c2: ["C2 | Qualified, pre-arrival", "Delivered card but no U.S. spend context yet.", "Arrival-timed trigger; avoid premature reward burn.", "Post-arrival activation vs untreated peers."],
+        c3: ["C3 | Partner / low understanding", "Affiliate or consultant source; low card engagement.", "Credit basics plus AI-assisted and human outreach.", "Activation by source; assisted cost."],
+        c4: ["C4 | Card viewed, no transaction", "Card opened or revisited; no attempt recorded.", "In-app nudge based on the screen where the user stalled; confidence help only if required.", "Nudge-to-action; viewed-to-attempt; D30 success."],
+        c5: ["C5 | Attempted, but declined", "First authorization failed.", "Instant reason-led recovery and advisor escalation.", "Retry in 24h; successful retry; fraud."],
+        c6: ["C6 | Wallet added, no transaction", "Wallet setup complete; app revisited without an attempt.", "In-app occasion prompt: ride, meal, groceries or SIM.", "Prompt-to-attempt; D0 / D7 success."]
+      };
+      const cohortButtons = [...document.querySelectorAll(".cohort")];
+      cohortButtons.forEach(button => button.addEventListener("click", () => {
+        cohortButtons.forEach(item => item.setAttribute("aria-selected", String(item === button)));
+        const value = cohorts[button.dataset.cohort];
+        document.getElementById("cohort-name").textContent = value[0];
+        document.getElementById("cohort-signal").textContent = value[1];
+        document.getElementById("cohort-treatment").textContent = value[2];
+        document.getElementById("cohort-metric").textContent = value[3];
+      }));
+
+      const productExperiments = {
+        moment: {
+          title: "In-app nudges: act at the point of friction",
+          hypothesis: "A nudge tied to what the customer is doing now will outperform a generic reminder delivered later.",
+          cohort: "C1 + C4 + C6 | Active in product",
+          blocks: [
+            ["20 sec on Add to Wallet", "Show a contextual pop-out: \"Need help? Add Zolve to Apple Pay or Google Pay in two steps.\" Read: wallet-add completion in-session."],
+            ["Card details viewed twice", "Keep a single CTA above the fold: \"Pay faster with your wallet\" plus an optional help link. Read: wallet add within 24 hours."],
+            ["Wallet added; app re-opened; no spend", "Show one use-case tile: \"Ready for your next Uber ride, DoorDash meal or Walmart/Target essentials run.\" Read: attempt and successful first use."],
+            ["Product activity absent after delivery", "Do not show an in-app prompt. Route to the external card-ready nudge only when consented; isolate in-product impact."],
+            ["Test design + guardrail", "Randomize trigger thresholds such as 20 versus 40 seconds against no pop-out. Track action completion, D7/D30 first use, dismissals and repeated prompts."]
+          ]
+        },
+        reward: {
+          title: "Reward architecture: test occasion, not noise",
+          hypothesis: "A category-relevant first-use offer may increase activation, but it must be tested against cost and repeat usage.",
+          cohort: "C1 + C4 + C6 | Ready, hesitant or idle",
+          blocks: [
+            ["Holdout", "Current journey; no incremental first-use reward."],
+            ["Cell A | Broad", "$5 after any eligible first transaction above $10."],
+            ["Cell B | Occasion", "$10 after first eligible ride / food / essentials purchase: Uber, DoorDash, Instacart or explicitly included Target/Walmart."],
+            ["Cell C | Habit", "First transaction plus second transaction milestone; test whether repeat use is stronger than one-off reward."],
+            ["Read", "Incremental activated users, cost per incremental activation, second transaction, 30-day spend and gaming checks."],
+            ["Industry design input", "Chase Freedom Unlimited and Capital One Savor use spend-threshold welcome bonuses. Capital One excludes Walmart and Target from grocery; specify eligible merchants/MCCs."]
+          ]
+        },
+        confidence: {
+          title: "Credit confidence: remove first-use hesitation",
+          hypothesis: "Customers new to U.S. credit may delay spending until repayment and card-safety concerns are resolved.",
+          cohort: "C3 + C4 | New-to-credit / card viewed",
+          blocks: [
+            ["Trigger", "Card viewed but no attempt within 24 hours; or partner-sourced delivered customer with low engagement."],
+            ["Treatment", "Three short in-app/WhatsApp cards: card is ready; pay in full to avoid interest; set repayment reminder/autopay."],
+            ["Help path", "AI answers approved FAQs; human escalation for account-specific dues, APR, decline or payment concerns."],
+            ["Control + read", "Spend prompt only. Measure attempt rate, successful first use, autopay setup, support contacts and delinquency."],
+            ["Why relevant", "The source document identifies first-time U.S. credit hesitation; Zolve publicly connects responsible use with credit building."]
+          ]
+        }
+      };
+
+      function renderProduct(key) {
+        const selected = productExperiments[key];
+        document.getElementById("product-title").textContent = selected.title;
+        document.getElementById("product-hypothesis").textContent = selected.hypothesis;
+        document.getElementById("product-cohort").textContent = selected.cohort;
+        document.getElementById("product-grid").innerHTML = selected.blocks.map((block, idx) =>
+          `<div class="test-block ${selected.blocks.length % 2 === 1 && idx === selected.blocks.length - 1 ? "full" : ""}"><span class="test-label">${block[0]}</span><div class="test-value">${block[1]}</div></div>`
+        ).join("");
+      }
+      const productTabs = [...document.querySelectorAll("[data-product]")];
+      productTabs.forEach(tab => tab.addEventListener("click", () => {
+        productTabs.forEach(item => item.setAttribute("aria-selected", String(item === tab)));
+        renderProduct(tab.dataset.product);
+      }));
+
+      const assistedExperiments = {
+        decline: {
+          title: "Decline recovery: resolve, then retry",
+          hypothesis: "A failed first attempt represents visible intent and should be recovered within hours.",
+          cohort: "C5 | Attempted but declined",
+          blocks: [
+            ["Trigger", "First attempted transaction receives a confirmed decline reason."],
+            ["Message", "\"Your payment did not go through because [reason]. Fix [step], then try once more. Need help? Chat now.\""],
+            ["Reason routes", "Billing ZIP/address, available credit, wallet status, card readiness or risk-review escalation."],
+            ["Control + read", "Current decline handling. Measure successful retry in 24h, D7 activation, repeat decline and fraud/support escalation."]
+          ],
+          evidence: "Prioritise because the customer has already attempted a transaction. Success depends on receiving usable decline reason codes quickly; confirm Zolve event and reason-code availability before launching."
+        },
+        concierge: {
+          title: "AI + human concierge: behaviour-led outreach",
+          hypothesis: "High-intent inactivity is better addressed with a personalized sequence than repeated generic reminders.",
+          cohort: "C3-C6 | Hesitant, idle or failed",
+          cadence: [
+            ["Day 0 | WhatsApp", "One CTA from signal: view card, add wallet, spend or fix decline."],
+            ["Day 1 | AI follow-up", "Approved answer to the actual question; show one relevant merchant occasion."],
+            ["Day 2 | Human call", "Prioritize viewed/no-spend and declined/no-retry customers."],
+            ["Day 3 | SMS/email", "Fallback and education only if unanswered or requested."]
+          ],
+          blocks: [
+            ["AI agent role", "Detect signal, select approved script, answer bounded FAQs, produce advisor summary."],
+            ["Human role", "Handle credit concern, failed transaction, product misunderstanding or escalation."],
+            ["Control + read", "Standard CRM journey. Measure contact-to-first-use conversion, assisted cost, opt-outs and complaints."]
+          ],
+          evidence: "Use this only for unresolved intent: viewed-no-spend, wallet-no-spend or declined-no-retry. WhatsApp is the primary proposal for India-origin customers; confirm consent and servicing capability first."
+        },
+        source: {
+          title: "Source-quality treatment: educate before spend",
+          hypothesis: "Partner-sourced users may underperform because urgency and product understanding differ from self-initiated applicants.",
+          cohort: "C3 | Affiliate / consultant sourced",
+          blocks: [
+            ["Trigger", "Card delivered from affiliate, consultant or education-partner lead source; no card engagement."],
+            ["Treatment A", "\"Why Zolve now\" education: credit building, safe first purchase, repayment basics; then assisted CTA."],
+            ["Treatment B", "Direct first-spend prompt only, to isolate whether education removes the barrier."],
+            ["Decision read", "Activation lift by source, cost per activated card and quality of second transaction; renegotiate or reduce low-quality sources."]
+          ],
+          evidence: "Partner-sourced customers should not be treated as equivalent to self-initiated applicants. Compare activation and repeat use by source before changing partner spend or terms."
+        }
+      };
+
+      function renderAssisted(key) {
+        const selected = assistedExperiments[key];
+        document.getElementById("assisted-title").textContent = selected.title;
+        document.getElementById("assisted-hypothesis").textContent = selected.hypothesis;
+        document.getElementById("assisted-cohort").textContent = selected.cohort;
+        const grid = document.getElementById("assisted-grid");
+        const cadence = selected.cadence ? `<div class="channel-flow">${selected.cadence.map((item, index) =>
+          `${index ? '<span class="arrow">&gt;</span>' : ''}<div class="channel-node"><b>${item[0]}</b><span>${item[1]}</span></div>`
+        ).join("")}</div>` : "";
+        grid.innerHTML = cadence + selected.blocks.map((block, idx) =>
+          `<div class="test-block ${selected.blocks.length % 2 === 1 && idx === selected.blocks.length - 1 ? "full" : ""}"><span class="test-label">${block[0]}</span><div class="test-value">${block[1]}</div></div>`
+        ).join("");
+        document.getElementById("assisted-evidence").textContent = selected.evidence;
+      }
+      const assistedTabs = [...document.querySelectorAll("[data-assisted]")];
+      assistedTabs.forEach(tab => tab.addEventListener("click", () => {
+        assistedTabs.forEach(item => item.setAttribute("aria-selected", String(item === tab)));
+        renderAssisted(tab.dataset.assisted);
+      }));
+
+      const rankOptions = {
+        e4: ["E4 | Decline recovery", "Highest-confidence intent signal: the customer already attempted to spend. Measure retry within 24 hours, successful first transaction and repeated-decline / fraud guardrails."],
+        e1: ["E1 | In-app next action", "High-frequency learning from live behavior: test wallet-page stall prompts and post-wallet purchase cues, then measure immediate action completion, D7 activation and repeat use."],
+        e2: ["E2 | Reward architecture", "Potentially high impact, but economics and merchant classification matter. Require holdout, cost-per-incremental activation and second-purchase quality."],
+        e3: ["E3 | Credit confidence", "Low-risk learning for new-to-credit customers, but improvement depends on whether confidence is truly the bottleneck."],
+        e5: ["E5 | AI + human concierge", "Useful for unresolved high intent, but higher contact cost and compliance risk mean it should begin as a tightly bounded pilot."],
+        e6: ["E6 | Source-quality journey", "Valuable for portfolio and partner decisions; slower read because it requires source-volume and quality comparison."]
+      };
+      const rankRows = [...document.querySelectorAll(".priority-row")];
+      rankRows.forEach(row => row.addEventListener("click", () => {
+        rankRows.forEach(item => item.setAttribute("aria-selected", String(item === row)));
+        const rationale = rankOptions[row.dataset.rank];
+        document.getElementById("rank-title").textContent = rationale[0];
+        document.getElementById("rank-copy").textContent = rationale[1];
+      }));
+
+      renderProduct("moment");
+      renderAssisted("decline");
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
